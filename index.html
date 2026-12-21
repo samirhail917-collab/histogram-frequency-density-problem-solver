@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histogram Frequency Density Problem Solver</title>
+<style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#e9f6f6;color:#12333a;line-height:1.55}main{max-width:860px;margin:auto;padding:28px 18px 48px}.card{background:#fff;border:1px solid #c4e2e2;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 4px 18px #0001}h1{font-size:2.1rem;line-height:1.1}.formula{font-size:1.15rem;font-weight:700;background:#d9efef;padding:14px;border-radius:12px}label{display:block;font-weight:650;margin:14px 0 5px}input,select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #93bcbc;border-radius:9px;font-size:1rem}button{background:#0f766e;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:18px}#out{white-space:pre-wrap;background:#f2fbfb;border-left:5px solid #0f766e;padding:16px;border-radius:10px;margin-top:18px;min-height:80px}details{margin:10px 0}footer{font-size:.92rem;color:#426066}</style></head>
+<body><main><h1>Histogram Frequency Density Problem Solver</h1>
+<p>In a histogram with unequal class widths, bar area represents frequency. The height is frequency density, not frequency.</p>
+<div class="card"><p class="formula">frequency density = frequency ÷ class width &nbsp;|&nbsp; frequency = density × class width</p>
+<label for="mode">What do you want to find?</label><select id="mode"><option value="density">Frequency density from frequency and class width</option><option value="frequency">Frequency from density and class width</option><option value="width">Class width from frequency and density</option></select>
+<label for="frequency">Frequency</label><input id="frequency" type="number" step="any" value="36">
+<label for="width">Class width</label><input id="width" type="number" step="any" value="12">
+<label for="density">Frequency density</label><input id="density" type="number" step="any" value="3">
+<button onclick="solve()">Solve with worked steps</button><div id="out" aria-live="polite">Choose a mode, then solve.</div></div>
+<div class="card"><h2>Why density?</h2><p>A wide class collects more values simply because it is wide. Dividing by class width puts classes on a fair footing, so area (density × width) gives the frequency back.</p>
+<h2>Common mistakes</h2><ul><li>Plotting frequency as the bar height when class widths are unequal.</li><li>Using the class midpoint instead of the class width.</li><li>Reading frequency from height alone without multiplying by width.</li></ul>
+<h2>Practice</h2>
+<details><summary>1. Frequency 28, class width 7. Frequency density?</summary><p>28 ÷ 7 = 4.</p></details>
+<details><summary>2. Density 2.5, class width 20. Frequency?</summary><p>2.5 × 20 = 50.</p></details>
+<details><summary>3. Frequency 45, density 5. Class width?</summary><p>45 ÷ 5 = 9.</p></details></div>
+<footer><p>Original single-file study tool by samirhail917-collab, released under the MIT licence. Design feedback is credited in the README; please report unclear steps or errors through this repository's Issues page.</p></footer></main>
+<script>const $=id=>document.getElementById(id);const fmt=x=>Number(x.toFixed(4)).toString();
+function solve(){const mode=$('mode').value,f=parseFloat($('frequency').value),w=parseFloat($('width').value),d=parseFloat($('density').value);let lines=[];
+if(mode==='density'){if(!(f>=0&&w>0))return show('Enter a frequency and a positive class width.');const ans=f/w;
+ lines=[`Step 1: frequency density = frequency ÷ class width`,`Step 2: density = ${fmt(f)} ÷ ${fmt(w)}`,`Answer: ${fmt(ans)} per unit. This is the bar height.`,`Area check: ${fmt(ans)} × ${fmt(w)} = ${fmt(ans*w)}, the frequency.`];}
+else if(mode==='frequency'){if(!(d>=0&&w>0))return show('Enter a density and a positive class width.');const ans=d*w;
+ lines=[`Step 1: frequency = frequency density × class width (the bar area)`,`Step 2: frequency = ${fmt(d)} × ${fmt(w)}`,`Answer: ${fmt(ans)}.`,`Check: ${fmt(ans)} ÷ ${fmt(w)} = ${fmt(ans/w)}, the density.`];}
+else{if(!(f>=0&&d>0))return show('Enter a frequency and a positive density.');const ans=f/d;
+ lines=[`Step 1: class width = frequency ÷ frequency density`,`Step 2: width = ${fmt(f)} ÷ ${fmt(d)}`,`Answer: class width ${fmt(ans)}.`,`Check: ${fmt(d)} × ${fmt(ans)} = ${fmt(d*ans)}, the frequency.`];}
+show(lines.join('\n'));}
+function show(s){$('out').textContent=s;}
+</script></body></html>
